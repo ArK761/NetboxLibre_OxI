@@ -267,6 +267,7 @@ class DeviceLibreOXIView(generic.ObjectView):
         settings = LibreOXISettings.objects.first()
         current = current_hash = selected_config = None
         selected_name = "current.cfg"
+        selected_display = ""
         history = []
         monitored = False
         last_check = None
@@ -289,13 +290,16 @@ class DeviceLibreOXIView(generic.ObjectView):
                     selected_name = revision
                 else:
                     selected_config = current
+                # "current.cfg" is an internal name: show the time of the newest stored revision instead.
+                shown = next((item for item in history if item["name"] == selected_name), history[0] if history else None)
+                selected_display = shown["display"] if shown else selected_name
                 device_logs, logs_more = read_device_logs(settings.storage_root, device, settings, _page_size(request, "limit"))
             except OSError as exc:
                 storage_error = f"LibreOXI storage: {exc}"
         return render(request, "netbox_libreoxi/device_tab.html", {
             "object": device, "device": device, "tab": self.tab, "settings": settings,
             "monitored": monitored, "current": current, "current_hash": current_hash,
-            "selected_config": selected_config, "selected_name": selected_name, "history": history,
+            "selected_config": selected_config, "selected_name": selected_name, "selected_display": selected_display, "revision_selected": selected_name != "current.cfg", "history": history,
             "last_check": last_check, "storage_error": storage_error, "device_logs": device_logs,
             "logs_more": logs_more, "more_limit": _page_size(request, "limit") + PAGE_MORE,
             "lang": language_of(settings), "can_manage": request.user.has_perm(MANAGE_PERM),
