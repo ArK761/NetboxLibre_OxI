@@ -47,14 +47,14 @@ def plugin_build() -> dict:
 REQUIREMENTS_FILE = "/opt/netbox/local_requirements.txt"
 
 
-def requirements(version, commit="", path=REQUIREMENTS_FILE) -> dict:
-    """The line local_requirements.txt must hold for the installed build, checked read-only against the file.
+def requirements(version, path=REQUIREMENTS_FILE) -> dict:
+    """The line local_requirements.txt must hold for the installed version, checked read-only against the file.
 
-    The line pins the installed commit (a tag can be moved); the version is used only when the commit is unknown.
+    The line names the release tag (the version), not a commit.
 
     {"file", "line", "state": "ok" | "wrong" | "missing" | "unknown" (file not readable), "found"}
     """
-    line = f"netbox-libreoxi @ git+https://github.com/ArK761/NetboxLibre_OxI.git@{commit or version}"
+    line = f"netbox-libreoxi @ git+https://github.com/ArK761/NetboxLibre_OxI.git@{version}"
     result = {"file": path, "line": line, "state": "unknown", "found": ""}
     try:
         rows = Path(path).read_text(encoding="utf-8").splitlines()
