@@ -28,6 +28,18 @@
             title="{{ 'health.details'|tr:lang }}" aria-label="{{ 'health.details'|tr:lang }}"><i class="mdi mdi-dots-vertical"></i></button>
   </div>
 </div>
+{% if requirements %}
+<div class="border rounded p-3 mb-3 {% if requirements.state == "ok" %}border-success{% elif requirements.state == "unknown" %}border-secondary{% else %}border-danger{% endif %}">
+  {% if requirements.state == "ok" %}<div class="fw-bold text-success">&#10003; {{ "req.ok"|tr:lang }}</div>
+  {% elif requirements.state == "wrong" %}<div class="fw-bold text-danger">&#10007; {{ "req.wrong"|tr:lang }}</div>
+    <div class="mt-2">{{ "req.now"|tr:lang }} {{ requirements.file }}:</div>
+    <div><code class="text-danger text-break">{{ requirements.found }}</code></div>
+  {% elif requirements.state == "missing" %}<div class="fw-bold text-danger">&#10007; {{ "req.missing"|tr:lang }}</div>
+  {% else %}<div class="fw-bold text-muted">{{ "req.unknown"|tr:lang }}</div>{% endif %}
+  <div class="mt-2">{{ "req.must"|tr:lang }} ({{ requirements.file }}):</div>
+  <div><code class="text-success user-select-all text-break">{{ requirements.line }}</code></div>
+</div>
+{% endif %}
 
 <div class="modal fade" id="lox-health-modal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">

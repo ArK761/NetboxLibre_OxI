@@ -399,6 +399,12 @@ MESSAGES: dict[str, dict[str, str]] = {
     "form.err_username": {"en": "Enter a username when SMTP authentication is enabled.", "sk": "Pri zapnutej SMTP autentifikácii zadajte používateľa.", "cs": "Při zapnuté SMTP autentizaci zadejte uživatele.", "de": "Bei aktivierter SMTP-Authentifizierung einen Benutzer angeben."},
 
     # ------------------------------------------------------------------ menu
+    "req.ok": {"en": "OK – local_requirements.txt has the right line", "sk": "OK – v local_requirements.txt je správny riadok", "cs": "OK – v local_requirements.txt je správný řádek", "de": "OK – local_requirements.txt enthält die richtige Zeile"},
+    "req.wrong": {"en": "WRONG – local_requirements.txt has a different line", "sk": "ZLE – v local_requirements.txt je iný riadok", "cs": "ŠPATNĚ – v local_requirements.txt je jiný řádek", "de": "FALSCH – local_requirements.txt enthält eine andere Zeile"},
+    "req.missing": {"en": "WRONG – the line is missing in local_requirements.txt", "sk": "ZLE – v local_requirements.txt riadok chýba", "cs": "ŠPATNĚ – v local_requirements.txt řádek chybí", "de": "FALSCH – die Zeile fehlt in local_requirements.txt"},
+    "req.unknown": {"en": "local_requirements.txt cannot be read", "sk": "local_requirements.txt sa nedá prečítať", "cs": "local_requirements.txt nelze přečíst", "de": "local_requirements.txt kann nicht gelesen werden"},
+    "req.now": {"en": "Currently in", "sk": "Teraz je v", "cs": "Nyní je v", "de": "Derzeit in"},
+    "req.must": {"en": "It must contain exactly", "sk": "Musí tam byť presne", "cs": "Musí tam být přesně", "de": "Dort muss genau stehen"},
     "health.ok": {"en": "LibreOXI is running normally.", "sk": "LibreOXI beží v poriadku.", "cs": "LibreOXI běží v pořádku.", "de": "LibreOXI läuft normal."},
     "health.ok_last": {"en": "Last scheduled check: {time}", "sk": "Posledná plánovaná kontrola: {time}", "cs": "Poslední plánovaná kontrola: {time}", "de": "Letzte geplante Prüfung: {time}"},
     "health.bad": {"en": "LibreOXI is not running correctly.", "sk": "LibreOXI nebeží správne.", "cs": "LibreOXI neběží správně.", "de": "LibreOXI läuft nicht korrekt."},

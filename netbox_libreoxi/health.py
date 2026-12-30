@@ -7,6 +7,7 @@ scheduling a new job is what repairs the chain (restarting netbox-rq alone does 
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta, timezone as dt_timezone
 from pathlib import Path
 
@@ -41,6 +42,37 @@ def plugin_build() -> dict:
     except Exception:
         pass
     return {"version": version, "commit": commit, "short": commit[:7]}
+
+
+REQUIREMENTS_FILE = "/opt/netbox/local_requirements.txt"
+
+
+def requirements(version, commit="", path=REQUIREMENTS_FILE) -> dict:
+    """The line local_requirements.txt must hold for the installed build, checked read-only against the file.
+
+    The line pins the installed commit (a tag can be moved); the version is used only when the commit is unknown.
+
+    {"file", "line", "state": "ok" | "wrong" | "missing" | "unknown" (file not readable), "found"}
+    """
+    line = f"netbox-libreoxi @ git+https://github.com/ArK761/NetboxLibre_OxI.git@{commit or version}"
+    result = {"file": path, "line": line, "state": "unknown", "found": ""}
+    try:
+        rows = Path(path).read_text(encoding="utf-8").splitlines()
+    except (OSError, ValueError):
+        return result
+    found = []
+    for row in rows:
+        row = " ".join(row.split())
+        name = re.split(r"[\s@=<>~!;\[#]", row, maxsplit=1)[0].lower().replace("_", "-")
+        if name == "netbox-libreoxi":
+            found.append(row)
+    if not found:
+        result["state"] = "missing"
+    elif len(found) == 1 and found[0].lower() == line.lower():  # GitHub addresses ignore case
+        result["state"] = "ok"
+    else:
+        result.update(state="wrong", found=" | ".join(found))
+    return result
 
 
 def worker_running() -> bool | None:
