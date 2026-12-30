@@ -86,8 +86,10 @@ def libreoxi_health(context):
         except (AttributeError, TypeError, ValueError):
             display = last.strftime("%d.%m.%Y %H:%M")
     can_manage = bool(request is not None and request.user.has_perm("netbox_libreoxi.change_libreoxisettings"))
+    build = health.plugin_build()
     return {
+        "requirements": health.requirements(build["version"], build["commit"]) if build["version"] else None,
         "state": state, "lang": lang, "last_display": display, "can_reload": can_manage and state["can_repair"],
-        "can_manage": can_manage, "build": health.plugin_build(),
+        "can_manage": can_manage, "build": build,
         "csrf_token": context.get("csrf_token"), "next": request.get_full_path() if request is not None else "",
     }
